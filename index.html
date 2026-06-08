@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Occurrence Book | Renato AI Labs</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Renato AI Labs">
+        <span class="brand-mark">RV</span>
+        <span class="brand-copy">
+          <strong>RENATO AI LABS</strong>
+          <small>Digital Operations</small>
+        </span>
+      </a>
+
+      <span class="status-pill">LocalStorage ativo</span>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <span class="eyebrow">DIGITAL OCCURRENCE BOOK</span>
+          <h1>Livro de ocorrências digital para registros rápidos e organizados.</h1>
+          <p>
+            Uma interface moderna para cadastrar, filtrar e consultar ocorrências fictícias do dia a dia.
+          </p>
+        </div>
+
+        <div class="hero-card" aria-label="Resumo do sistema">
+          <span class="hero-card-label">Registros salvos</span>
+          <strong id="total-count">0</strong>
+          <small>Dados mantidos neste navegador.</small>
+        </div>
+      </section>
+
+      <section class="workspace" aria-label="Área principal do sistema">
+        <aside class="panel form-panel" aria-labelledby="form-title">
+          <div class="section-heading">
+            <span>Novo registro</span>
+            <h2 id="form-title">Cadastrar ocorrência</h2>
+          </div>
+
+          <form id="occurrence-form">
+            <div class="field">
+              <label for="category">Categoria</label>
+              <select id="category" required>
+                <option value="">Selecione</option>
+                <option value="Visitante">Visitante</option>
+                <option value="Manutenção">Manutenção</option>
+                <option value="Correspondência">Correspondência</option>
+                <option value="Reclamação">Reclamação</option>
+                <option value="Outro">Outro</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="description">Descrição</label>
+              <textarea id="description" rows="7" placeholder="Descreva uma situação fictícia para demonstração." required></textarea>
+            </div>
+
+            <button class="primary-button" type="submit">Salvar ocorrência</button>
+          </form>
+        </aside>
+
+        <section class="panel records-panel" aria-labelledby="records-title">
+          <div class="records-header">
+            <div class="section-heading">
+              <span>Monitoramento</span>
+              <h2 id="records-title">Ocorrências registradas</h2>
+            </div>
+            <p id="summary">Nenhuma ocorrência cadastrada.</p>
+          </div>
+
+          <div class="filters">
+            <div class="field">
+              <label for="search">Pesquisar</label>
+              <input type="search" id="search" placeholder="Buscar por palavra-chave">
+            </div>
+
+            <div class="field">
+              <label for="filter-category">Categoria</label>
+              <select id="filter-category">
+                <option value="Todas">Todas</option>
+                <option value="Visitante">Visitante</option>
+                <option value="Manutenção">Manutenção</option>
+                <option value="Correspondência">Correspondência</option>
+                <option value="Reclamação">Reclamação</option>
+                <option value="Outro">Outro</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="occurrence-list" class="occurrence-list" aria-live="polite"></div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
